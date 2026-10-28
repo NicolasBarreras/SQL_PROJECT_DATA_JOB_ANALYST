@@ -1,1 +1,3 @@
--- te la comes 2 VECES
+SELECT *
+FROM
+JOB_POSTINGS_FACT;
