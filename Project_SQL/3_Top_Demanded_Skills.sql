@@ -14,10 +14,10 @@ INNER JOIN skills_job_dim ON job_postings_fact.job_id = skills_job_dim.job_id
 INNER JOIN skills_dim ON skills_job_dim.skill_id = skills_dim.skill_id
 WHERE
     job_title_short = 'Data Analyst' 
-    AND job_work_from_home = True 
     AND job_no_degree_mention = True
+  /*AND job_work_from_home = True 
     AND job_location = 'Anywhere'
-    AND job_schedule_type = 'Full-time'
+    AND job_schedule_type = 'Full-time'*/
 GROUP BY
     skills
 ORDER BY
@@ -25,4 +25,14 @@ ORDER BY
 LIMIT 6;
 
 
+/* 
+
+Data Analyst Skills Demand (2023)
+
+  Dataset & Source
+    Data from Luke Barousse's 2023 Job Postings dataset (`Data Analyst` roles, `no degree required`).
+  Key Insights
+    1. SQL is #1:** Universal requirement across all markets (31k+ global mentions).
+    2. Python vs. Excel: Python leads in **Remote** roles (automation/tech focus), while Excel leads in the **Global** market (traditional industries).
+    3. Business Intelligence: Tableau and Power BI drive visualization demand.*/
 
