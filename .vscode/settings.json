@@ -19,6 +19,16 @@
             "name": "slq_course",
             "database": "sql_course",
             "username": "postgres"
+        },
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "sql_course_2026_real",
+            "username": "postgres",
+            "database": "sql_course_2026_real"
         }
     ]
 }
