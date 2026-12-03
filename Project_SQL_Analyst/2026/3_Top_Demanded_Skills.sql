@@ -1,7 +1,6 @@
 /*
 Question: What are the most in-demand skills for data analysts?
 - Identify the top 6 in-demand skills for a data analyst.
-- Focus on FULL-TIME jobs postings
 - Why? Retrieves the top 6 skills with the highest demand in the job market, 
     providing insights into the most valuable skills for job seekers.
 */
