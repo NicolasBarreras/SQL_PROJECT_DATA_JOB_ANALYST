@@ -78,11 +78,14 @@ ORDER BY
 *Bar graph visualizing the count of skills for the top 10 paying jobs for data analysts; Muse generated this graph from my SQL query results*
 ### 3. Most in-demand skills
 ``` SQL
-SELECT skills, COUNT(skills_job_dim.job_id) AS demand_count
+SELECT 
+       skills,  
+       COUNT(skills_job_dim.job_id) AS demand_count
 FROM job_postings_fact
 INNER JOIN skills_job_dim ON job_postings_fact.job_id = skills_job_dim.job_id
 INNER JOIN skills_dim ON skills_job_dim.skill_id = skills_dim.skill_id
-WHERE job_title_short = 'Data Analyst'
+WHERE 
+  job_title_short = 'Data Analyst'
   AND job_no_degree_mention = True
 GROUP BY skills
 ORDER BY demand_count DESC
@@ -101,11 +104,14 @@ LIMIT 6;
 ### 4. Skills that pay the most
 Exploring the average salaries associated with different skills revealed which skills are the highest paying.
 ```SQL
-SELECT skills, ROUND(AVG(salary_year_avg), 0) AS avg_salary
+SELECT 
+      skills, 
+      ROUND(AVG(salary_year_avg), 0) AS avg_salary
 FROM job_postings_fact
 INNER JOIN skills_job_dim ON job_postings_fact.job_id = skills_job_dim.job_id
 INNER JOIN skills_dim ON skills_job_dim.skill_id = skills_dim.skill_id
-WHERE job_title_short = 'Data Analyst'
+WHERE 
+  job_title_short = 'Data Analyst'
   AND salary_year_avg IS NOT NULL
   AND job_work_from_home = True
 GROUP BY skills
@@ -130,13 +136,15 @@ LIMIT 25;
 ### 5. Skills worth learning
 High demand + high salary, at the same time.
 ``` SQL
-SELECT skills_dim.skill_id, skills_dim.skills,
+SELECT 
+       skills_dim.skill_id, skills_dim.skills,
        COUNT(skills_job_dim.job_id) AS demand_count,
        ROUND(AVG(job_postings_fact.salary_year_avg), 0) AS avg_salary
 FROM job_postings_fact
 INNER JOIN skills_job_dim ON job_postings_fact.job_id = skills_job_dim.job_id
 INNER JOIN skills_dim ON skills_job_dim.skill_id = skills_dim.skill_id
-WHERE job_title_short = 'Data Analyst'
+WHERE 
+  job_title_short = 'Data Analyst'
   AND salary_year_avg IS NOT NULL
   AND job_work_from_home = True
 GROUP BY skills_dim.skill_id
@@ -167,11 +175,16 @@ The top 10 is one job per salary level: the query takes one job per salary, so t
 Only 19 postings have salary, company and job type all filled in, and none of the top 10 above is among them.
 ```SQL
 SELECT DISTINCT ON (salary_year_avg)
-    job_id, job_title, job_location, job_schedule_type,
-    salary_year_avg, job_posted_date::date AS posted_date, name AS company_name
+    job_id, job_title, 
+    job_location, 
+    job_schedule_type,
+    salary_year_avg, 
+    job_posted_date::date AS posted_date, 
+    name AS company_name
 FROM job_postings_fact
 LEFT JOIN company_dim ON job_postings_fact.company_id = company_dim.company_id
-WHERE job_title_short = 'Data Analyst'
+WHERE 
+  job_title_short = 'Data Analyst'
   AND salary_year_avg IS NOT NULL
 ORDER BY salary_year_avg DESC, job_id
 LIMIT 10;
