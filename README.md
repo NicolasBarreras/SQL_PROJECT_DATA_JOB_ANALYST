@@ -42,6 +42,7 @@ LIMIT 10;
 Top: Mantys $650,000, Meta $336,500 and AT&T $255,830. Companies of all kinds and roles of all kinds, from Data Analyst to Director of Analytics.
 
 ![Top Paying Data Analyst Jobs](Project_SQL_Analyst/2023/1.1_Top_Paying_Roles_2023.png)
+
 *Bar graph visualizing the salary for the top 10 salaries for data analysts; Muse generated this graph from my SQL query results*
 ### 2. Skills for those jobs
 To understand what skills are required for the top-paying jobs, I joined the job postings with the skills data, providing insights into what employers value for high-compensation roles.
@@ -95,6 +96,7 @@ LIMIT 6;
 |Tableau| 14,103|
 |Power BI|13,450|
 |R      | 7,348 |
+
 *SQL and Excel are the base. Python, Tableau and Power BI are key for telling stories with data.*
 ### 4. Skills that pay the most
 Exploring the average salaries associated with different skills revealed which skills are the highest paying.
@@ -122,7 +124,9 @@ LIMIT 25;
 |Jupyter  |$152,777|
 |Pandas   |$151,821|
 |Elasticsearch|$145,000|
+
 *Big data and classic machine learning led (PySpark, DataRobot, Jupyter), development tools (GitLab, Kubernetes, Airflow) and the cloud (Elasticsearch, Databricks, GCP).*
+
 ### 5. Skills worth learning
 High demand + high salary, at the same time.
 ``` SQL
@@ -152,7 +156,9 @@ LIMIT 25;
 |Java|17|$106,906|
 |SSIS|12|$106,683|
 |Jira|20|$104,918|
+
 *Cloud is on top (Snowflake, Azure, AWS, BigQuery). Python (236 postings, $101,397) and R (148, $100,499) are in high demand, but because many people know them, they pay less. Tableau (230, $99,288) and Looker (49, $103,795) show how important it is to know how to present data.*
+
 # 2026 Results
 The queries are the same as in 2023, removing only the filter that returns 0 results in 2026. That is why they are not repeated here in full: only what changed is noted.
 ### 1. Top Paying Data Analyst Jobs.
@@ -257,9 +263,9 @@ That is why here we compare **places in the ranking, not totals**. And the fair 
 3. **Most in-demand skills**: SQL is #1 in both years. Power BI rose to #2. The base did not change: SQL and Python are still a must.
 4. **Skills that pay the most**: in 2023 it was big data and classic machine learning; in 2026 it is applied AI and tools for moving data. The reward moved from "knowing how to process data" to "knowing how to work with AI models". 
 5. **Skills worth learning**: in 2023 classic cloud led (Go, Snowflake, Azure, AWS); in 2026 dbt, dagster, Fivetran and AI lead. The best combining demand and salary is dbt.
-![2023_vs_2026_top10_avg](2023_vs_2026_top10_avg.png)
+![2023_vs_2026_top10_avg](Project_SQL_Analyst/2023_vs_2026_top10_avg.png)
 *Bar graph visualizing the average salary for data analysts, 2023 vs 2026 comparison; Muse generated this graph from my SQL query results*
-![2023_vs_2026_top6_Skills](2023_vs_2026_top6_Skills.png)
+![2023_vs_2026_top6_Skills](Project_SQL_Analyst/2023_vs_2026_top6_Skills.png)
 *Bar graph visualizing the most in-demand skills for data analysts, 2023 vs 2026 comparison; Muse generated this graph from my SQL query results*
 # What I learned
 - **Hard queries**: I learned advanced SQL, joining tables and using WITH for temporary tables.
